@@ -1,0 +1,80 @@
+{
+  "name": "retail-management-desktop",
+  "version": "1.0.0",
+  "description": "Desktop application for Retail Management System - Multi-build support (Production & Preview)",
+  "main": "main.js",
+  "author": {
+    "name": "System Designer",
+    "email": "developer@example.com"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "electron:dev": "cross-env BUILD_TYPE=PRODUCTION NODE_ENV=development electron .",
+    "electron:dev:preview": "cross-env BUILD_TYPE=PREVIEW NODE_ENV=development electron .",
+    "prebuild:prod": "cross-env BUILD_TYPE=PRODUCTION node scripts/set-build-type.js",
+    "prebuild:preview": "cross-env BUILD_TYPE=PREVIEW node scripts/set-build-type.js",
+    "electron:build:prod": "npm run prebuild:prod && cross-env BUILD_TYPE=PRODUCTION electron-builder --win --x64 --config.productName=\"Retail Management System\" --config.appId=com.retail.management",
+    "electron:build:preview": "npm run prebuild:preview && cross-env BUILD_TYPE=PREVIEW electron-builder --win --x64 --config.productName=\"Retail Management System Preview\" --config.appId=com.retail.management.preview --config.win.icon=assets/icon-p.ico --config.nsis.installerIcon=assets/icon-p.ico --config.nsis.uninstallerIcon=assets/icon-p.ico --config.nsis.installerHeaderIcon=assets/icon-p.ico",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.retail.management",
+    "productName": "Retail Management System",
+    "copyright": "Copyright © 2026 System Designer",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "config.js",
+      "build-type.js",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "main.js"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "publisherName": "System Designer",
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "${productName}",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "menuCategory": true,
+      "license": false
+    },
+    "compression": "maximum",
+    "asar": true,
+    "asarUnpack": []
+  }
+}

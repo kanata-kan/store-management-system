@@ -1,0 +1,155 @@
+/**
+ * Inventory Logs Table Component
+ *
+ * Client Component for displaying inventory logs in table format.
+ * Uses reusable Table, TableHeader, and EmptyState components.
+ * Read-only table with server-side pagination, filtering, and sorting.
+ */
+
+"use client";
+
+import { navigate } from "@/lib/navigation";
+import styled from "styled-components";
+import { Table, TableHeader } from "@/components/ui/table";
+import { EmptyState } from "@/components/ui/empty-state";
+import { slideUp, smoothTransition } from "@/components/motion";
+
+const TableRow = styled.tr`
+  border-bottom: 1px solid ${(props) => props.theme.colors.border};
+  ${smoothTransition("all")}
+  ${slideUp}
+
+  &:hover {
+    background-color: ${(props) => props.theme.colors.surfaceHover};
+    box-shadow: inset 0 0 0 1px ${(props) => props.theme.colors.borderLight};
+  }
+`;
+
+const TableCell = styled.td`
+  padding: ${(props) => props.theme.spacing.md};
+  font-size: ${(props) => props.theme.typography.fontSize.sm};
+  color: ${(props) => props.theme.colors.foreground};
+  white-space: nowrap;
+  text-align: ${(props) => props.$align || "left"};
+`;
+
+const ProductName = styled.div`
+  font-weight: ${(props) => props.theme.typography.fontWeight.medium};
+  color: ${(props) => props.theme.colors.foreground};
+`;
+
+const QuantityCell = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: ${(props) => props.theme.spacing.xs};
+  font-weight: ${(props) => props.theme.typography.fontWeight.medium};
+  color: ${(props) => props.theme.colors.success};
+`;
+
+const ActionTypeBadge = styled.span`
+  display: inline-block;
+  padding: ${(props) => props.theme.spacing.xs}
+    ${(props) => props.theme.spacing.sm};
+  border-radius: ${(props) => props.theme.borderRadius.full};
+  font-size: ${(props) => props.theme.typography.fontSize.xs};
+  font-weight: ${(props) => props.theme.typography.fontWeight.medium};
+  background-color: ${(props) => props.theme.colors.success};
+  color: ${(props) => props.theme.colors.surface};
+  box-shadow: ${(props) => props.theme.shadows.sm};
+`;
+
+const NoteCell = styled.div`
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: ${(props) => props.theme.colors.muted};
+`;
+
+const ManagerName = styled.span`
+  color: ${(props) => props.theme.colors.foregroundSecondary};
+`;
+
+import { formatDate } from "@/lib/utils/dateFormatters.js";
+
+/**
+ * InventoryLogsTable Component
+ * @param {Object} props
+ * @param {Array} props.logs - Inventory logs array from API
+ * @param {string} props.currentSortBy - Current sort field from URL
+ * @param {string} props.currentSortOrder - Current sort order from URL
+ */
+export default function InventoryLogsTable({
+  logs,
+  currentSortBy,
+  currentSortOrder,
+}) {
+  const isEmpty = !logs || logs.length === 0;
+
+  const handleSortClick = (sortKey, sortOrder) => {
+    navigate.updateParams({ sortBy: sortKey, sortOrder, page: "1" });
+  };
+
+  return (
+    <Table
+      header={
+        <tr>
+          <TableHeader
+            label="Date / heure"
+            sortKey="createdAt"
+            currentSortBy={currentSortBy}
+            currentSortOrder={currentSortOrder}
+            onSort={handleSortClick}
+          />
+          <TableHeader
+            label="Produit"
+            sortKey="product.name"
+            currentSortBy={currentSortBy}
+            currentSortOrder={currentSortOrder}
+            onSort={handleSortClick}
+          />
+          <TableHeader
+            label="Quantité"
+            sortKey="quantityAdded"
+            currentSortBy={currentSortBy}
+            currentSortOrder={currentSortOrder}
+            onSort={handleSortClick}
+            align="center"
+          />
+          <TableHeader label="Type d'action" />
+          <TableHeader label="Note" />
+          <TableHeader label="Créé par" />
+        </tr>
+      }
+      isEmpty={isEmpty}
+      emptyMessage="Aucun historique d'inventaire trouvé"
+    >
+      {!isEmpty &&
+        logs.map((log) => {
+          const product = log.product || {};
+          const manager = log.manager || {};
+
+          return (
+            <TableRow key={log.id || log._id}>
+              <TableCell>{formatDate(log.createdAt)}</TableCell>
+              <TableCell>
+                <ProductName>{product.name || "-"}</ProductName>
+              </TableCell>
+              <TableCell $align="center">
+                <QuantityCell>+{log.quantityAdded || 0}</QuantityCell>
+              </TableCell>
+              <TableCell>
+                <ActionTypeBadge>Stock In</ActionTypeBadge>
+              </TableCell>
+              <TableCell>
+                <NoteCell title={log.note || ""}>{log.note || "-"}</NoteCell>
+              </TableCell>
+              <TableCell>
+                <ManagerName>{manager.name || "-"}</ManagerName>
+              </TableCell>
+            </TableRow>
+          );
+        })}
+    </Table>
+  );
+}

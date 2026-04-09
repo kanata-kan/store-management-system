@@ -1,0 +1,805 @@
+<!doctype html>
+<!--
+  INVOICE TEMPLATE - Professional A4 Print Document
+  
+  Architecture: A4 Print-First Design (210mm × 297mm)
+  Typography: 11pt base (print-optimized)
+  
+  This template is designed for:
+  - Professional accounting documents
+  - EU & North Africa business standards
+  - Long-term archival (10+ years)
+-->
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Facture {{invoiceNumber}}</title>
+    <style>
+      /* =================================================================
+       CSS RESET - Print Document Foundation
+       ================================================================= */
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* =================================================================
+       A4 PAGE CONFIGURATION
+       A4 = 210mm × 297mm
+       Printable area with 10mm margins = 190mm × 277mm
+       ================================================================= */
+      @page {
+        size: A4 portrait;
+        margin: 10mm 10mm 10mm 10mm;
+      }
+
+      html {
+        font-size: 11pt; /* Base: 11pt = 3.88mm - professional print standard */
+      }
+
+      body {
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        font-size: 11pt;
+        line-height: 1.4;
+        color: #1a1a1a;
+        background: #ffffff;
+        width: 190mm;
+        min-height: 277mm;
+        margin: 0 auto;
+        padding: 0;
+      }
+
+      /* =================================================================
+       DOCUMENT CONTAINER - Flexbox for smart space distribution
+       ================================================================= */
+      .invoice-document {
+        display: flex;
+        flex-direction: column;
+        min-height: 277mm;
+        background: #ffffff;
+      }
+
+      /* =================================================================
+       HEADER SECTION - Fixed height: 42mm
+       ================================================================= */
+      .invoice-header {
+        height: 42mm;
+        min-height: 42mm;
+        max-height: 42mm;
+        background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+        padding: 5mm 6mm;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4mm;
+        align-items: center;
+        border-bottom: 1.5mm solid #fbbf24;
+        color: #ffffff;
+      }
+
+      .company-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1mm;
+      }
+
+      .company-name {
+        font-size: 16pt;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: 0.3pt;
+      }
+
+      .company-details {
+        font-size: 10pt;
+        color: #e0e7ff;
+        line-height: 1.5;
+      }
+
+      .company-details p {
+        margin: 0.5mm 0;
+      }
+
+      .invoice-badge {
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2mm;
+      }
+
+      .document-type-label {
+        font-size: 9pt;
+        font-weight: 600;
+        color: #bfdbfe;
+        text-transform: uppercase;
+        letter-spacing: 0.5pt;
+      }
+
+      .invoice-title {
+        font-size: 14pt;
+        font-weight: 700;
+        color: #fbbf24;
+        text-transform: uppercase;
+        letter-spacing: 0.5pt;
+      }
+
+      .invoice-number {
+        font-size: 13pt;
+        font-weight: 700;
+        color: #ffffff;
+        background: rgba(251, 191, 36, 0.2);
+        padding: 2mm 4mm;
+        border-radius: 2mm;
+        border: 0.5mm solid #fbbf24;
+      }
+
+      /* =================================================================
+       INFO GRID - Customer & Invoice Details - Min height: 22mm
+       ================================================================= */
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4mm;
+        padding: 4mm 6mm;
+        min-height: 22mm;
+        background: #f8fafc;
+        border-bottom: 0.3mm solid #e2e8f0;
+      }
+
+      .info-section {
+        background: #ffffff;
+        padding: 3mm 4mm;
+        border-radius: 2mm;
+        border-left: 1mm solid #2563eb;
+        box-shadow: 0 0.5mm 2mm rgba(0, 0, 0, 0.05);
+      }
+
+      .section-title {
+        font-size: 10pt;
+        font-weight: 700;
+        color: #1e40af;
+        margin-bottom: 2mm;
+        padding-bottom: 1mm;
+        border-bottom: 0.2mm solid #dbeafe;
+        text-transform: uppercase;
+        letter-spacing: 0.3pt;
+      }
+
+      .info-section p {
+        font-size: 10pt;
+        color: #334155;
+        margin-bottom: 1mm;
+        line-height: 1.4;
+      }
+
+      .info-section strong {
+        color: #1e293b;
+        font-weight: 600;
+      }
+
+      /* =================================================================
+       PRODUCTS TABLE - Flexible height, minimum 35mm
+       ================================================================= */
+      .products-section {
+        flex: 1 1 auto;
+        min-height: 35mm;
+        padding: 4mm 6mm;
+      }
+
+      .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10pt;
+      }
+
+      .items-table thead {
+        background: #1e40af;
+        color: #ffffff;
+      }
+
+      .items-table th {
+        padding: 2.5mm 3mm;
+        text-align: left;
+        font-size: 9pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.3pt;
+        border-bottom: 0.5mm solid #fbbf24;
+      }
+
+      .items-table th.text-center {
+        text-align: center;
+      }
+      .items-table th.text-right {
+        text-align: right;
+      }
+
+      .items-table tbody tr {
+        border-bottom: 0.2mm solid #e5e7eb;
+      }
+
+      .items-table tbody tr:nth-child(even) {
+        background: #f8fafc;
+      }
+
+      .items-table td {
+        padding: 2.5mm 3mm;
+        font-size: 10pt;
+        color: #374151;
+        vertical-align: middle;
+      }
+
+      .items-table td.text-center {
+        text-align: center;
+      }
+      .items-table td.text-right {
+        text-align: right;
+      }
+
+      .product-name {
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      .currency {
+        font-family: "Consolas", "Courier New", monospace;
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      /* Warranty badges */
+      .warranty-badge {
+        display: inline-block;
+        padding: 1mm 2.5mm;
+        border-radius: 3mm;
+        font-size: 8pt;
+        font-weight: 600;
+        background: #d1fae5;
+        color: #065f46;
+        border: 0.2mm solid #10b981;
+      }
+
+      .warranty-badge.no-warranty {
+        background: #f3f4f6;
+        color: #6b7280;
+        border-color: #9ca3af;
+      }
+
+      /* =================================================================
+       TOTALS SECTION - Fixed height: 25mm
+       ================================================================= */
+      .totals-section {
+        height: 25mm;
+        min-height: 25mm;
+        padding: 3mm 6mm;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        background: #f8fafc;
+        border-top: 0.3mm solid #e2e8f0;
+      }
+
+      .totals-box {
+        width: 70mm;
+        background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        padding: 3mm 4mm;
+        border-radius: 2mm;
+        border: 0.5mm solid #fbbf24;
+      }
+
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5mm 0;
+        border-bottom: 0.2mm solid rgba(255, 255, 255, 0.2);
+      }
+
+      .total-row:last-child {
+        border-bottom: none;
+      }
+
+      .total-label {
+        font-size: 10pt;
+        font-weight: 600;
+        color: #bfdbfe;
+      }
+
+      .total-value {
+        font-size: 10pt;
+        font-weight: 700;
+        color: #ffffff;
+        font-family: "Consolas", "Courier New", monospace;
+      }
+
+      .total-row.grand-total {
+        margin-top: 1mm;
+        padding-top: 2mm;
+        border-top: 0.5mm solid #fbbf24;
+      }
+
+      .total-row.grand-total .total-label {
+        font-size: 11pt;
+        color: #fbbf24;
+        font-weight: 700;
+      }
+
+      .total-row.grand-total .total-value {
+        font-size: 13pt;
+        color: #fbbf24;
+        font-weight: 700;
+      }
+
+      /* =================================================================
+       WARRANTY SECTION - Structured for readability
+       
+       PAGE BREAK ARCHITECTURE:
+       - Section uses atomic header group pattern
+       - Title + first content block stay together
+       - Remaining content can break naturally
+       ================================================================= */
+      .warranty-section {
+        padding: 4mm 6mm;
+        background: #eff6ff;
+        border-top: 0.3mm solid #bfdbfe;
+      }
+
+      .warranty-section .section-title {
+        color: #1e40af;
+        margin-bottom: 3mm;
+      }
+
+      /* -----------------------------------------------------------------
+         ATOMIC HEADER GROUP
+         Ensures title + first content block are NEVER separated.
+         This wrapper keeps them as an indivisible unit.
+         ----------------------------------------------------------------- */
+      .section-header-group {
+        /* This is the key: title + first block = atomic unit */
+      }
+
+      .warranty-items-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3mm;
+        margin-bottom: 4mm;
+      }
+
+      .warranty-item {
+        background: #ffffff;
+        padding: 2.5mm 3mm;
+        border-radius: 1.5mm;
+        border-left: 0.8mm solid #2563eb;
+        box-shadow: 0 0.3mm 1mm rgba(0, 0, 0, 0.05);
+      }
+
+      .warranty-item-name {
+        font-weight: 600;
+        font-size: 9pt;
+        color: #1e293b;
+        margin-bottom: 1.5mm;
+      }
+
+      .warranty-details {
+        font-size: 8pt;
+        color: #475569;
+        line-height: 1.5;
+      }
+
+      .warranty-details span {
+        display: inline-block;
+        margin-right: 3mm;
+        background: #f1f5f9;
+        padding: 0.5mm 2mm;
+        border-radius: 1mm;
+        margin-bottom: 1mm;
+      }
+
+      .serial-number {
+        font-family: "Consolas", "Courier New", monospace;
+        background: #e0f2fe !important;
+        font-weight: 600;
+      }
+
+      /* =================================================================
+       WARRANTY CONDITIONS - Bilingual (FR/AR)
+       ================================================================= */
+      .warranty-conditions {
+        background: #ffffff;
+        padding: 4mm;
+        border-radius: 2mm;
+        border: 0.3mm solid #cbd5e1;
+      }
+
+      .warranty-conditions-title {
+        font-weight: 700;
+        color: #1e40af;
+        font-size: 10pt;
+        margin-bottom: 3mm;
+        text-align: center;
+        padding-bottom: 2mm;
+        border-bottom: 0.2mm solid #e2e8f0;
+      }
+
+      .warranty-conditions-bilingual {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5mm;
+      }
+
+      .warranty-text-fr,
+      .warranty-text-ar {
+        font-size: 9pt;
+        line-height: 1.5;
+        color: #475569;
+        text-align: justify;
+      }
+
+      .warranty-text-ar {
+        direction: rtl;
+        font-family: "Segoe UI", "Arial", sans-serif;
+        text-align: right;
+        border-right: 0.5mm solid #2563eb;
+        padding-right: 3mm;
+      }
+
+      .warranty-text-fr {
+        border-left: 0.5mm solid #2563eb;
+        padding-left: 3mm;
+      }
+
+      .warranty-text-fr strong,
+      .warranty-text-ar strong {
+        color: #1e293b;
+        font-weight: 600;
+      }
+
+      /* =================================================================
+       SIGNATURE ZONE - Professional validation area - Fixed: 35mm
+       ================================================================= */
+      .signature-zone {
+        height: 35mm;
+        min-height: 35mm;
+        padding: 4mm 6mm;
+        background: #ffffff;
+        border-top: 0.5mm dashed #94a3b8;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10mm;
+      }
+
+      .signature-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .signature-label {
+        font-size: 9pt;
+        font-weight: 600;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.3pt;
+        margin-bottom: 2mm;
+      }
+
+      .signature-line {
+        width: 100%;
+        height: 15mm;
+        border: 0.3mm dashed #cbd5e1;
+        border-radius: 2mm;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fafafa;
+      }
+
+      .signature-placeholder {
+        font-size: 8pt;
+        color: #94a3b8;
+        font-style: italic;
+      }
+
+      .signature-date {
+        font-size: 8pt;
+        color: #64748b;
+        margin-top: 1.5mm;
+      }
+
+      /* =================================================================
+       FOOTER - Fixed height: 12mm
+       ================================================================= */
+      .invoice-footer {
+        height: 12mm;
+        min-height: 12mm;
+        padding: 2mm 6mm;
+        background: #f1f5f9;
+        border-top: 0.3mm solid #cbd5e1;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .footer-main {
+        font-size: 9pt;
+        font-weight: 600;
+        color: #1e40af;
+      }
+
+      .footer-sub {
+        font-size: 8pt;
+        color: #64748b;
+        margin-top: 1mm;
+      }
+
+      /* =================================================================
+       PRINT STYLES - Critical for professional output
+       ================================================================= */
+      @media print {
+        /* Force exact colors */
+        *,
+        *::before,
+        *::after {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          color-adjust: exact !important;
+        }
+
+        html {
+          font-size: 11pt !important;
+        }
+
+        body {
+          width: 100% !important;
+          min-height: auto !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          background: #ffffff !important;
+        }
+
+        .invoice-document {
+          min-height: auto !important;
+          box-shadow: none !important;
+        }
+
+        /* =============================================================
+           PAGE BREAK RULES - Section-Aware System
+           
+           ARCHITECTURE:
+           - Atomic units: header, info-grid, totals, signature, footer
+           - Section-aware: title + first block stay together
+           - Flexible: warranty conditions can break if needed
+           ============================================================= */
+
+        /* --- ATOMIC SECTIONS (never break inside) --- */
+        .invoice-header {
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+
+        .info-grid {
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+
+        .totals-section {
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+
+        .signature-zone {
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+
+        .invoice-footer {
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+
+        /* --- TABLE BEHAVIOR --- */
+        .items-table thead {
+          display: table-header-group;
+        }
+
+        .items-table tbody tr {
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+
+        /* =============================================================
+           SECTION-AWARE PAGE BREAK SYSTEM
+           
+           PROBLEM: Section titles appearing alone at page bottom
+           SOLUTION: Three-layer protection system
+           
+           Layer 1: break-after: avoid on title
+                    → Browser won't break immediately after title
+           
+           Layer 2: break-before: avoid on first content
+                    → Browser won't break immediately before content
+           
+           Layer 3: break-inside: avoid on header group
+                    → Title + first block treated as atomic unit
+           
+           RESULT: If there's not enough space for title + first block,
+                   the ENTIRE group moves to the next page.
+           ============================================================= */
+
+        /* LAYER 1: Prevent break after ANY section title */
+        .section-title {
+          break-after: avoid;
+          page-break-after: avoid;
+        }
+
+        /* LAYER 2: Prevent break before first content blocks */
+        .warranty-items-grid {
+          break-before: avoid;
+          page-break-before: avoid;
+        }
+
+        .warranty-conditions {
+          break-before: avoid;
+          page-break-before: avoid;
+        }
+
+        /* LAYER 3: Atomic header group - title + first block */
+        .section-header-group {
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+
+        /* --- WARRANTY ITEMS (individual items don't break) --- */
+        .warranty-item {
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+
+        /* --- WARRANTY CONDITIONS TEXT (can break internally) --- */
+        .warranty-conditions-bilingual {
+          page-break-inside: auto;
+          break-inside: auto;
+        }
+
+        /* --- BILINGUAL COLUMNS (each column stays together) --- */
+        .warranty-text-fr,
+        .warranty-text-ar {
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+
+        .no-print,
+        .screen-only {
+          display: none !important;
+        }
+      }
+
+      /* =================================================================
+       SCREEN PREVIEW - Shows document boundaries
+       ================================================================= */
+      @media screen {
+        body {
+          background: #e5e7eb;
+          padding: 10mm;
+        }
+
+        .invoice-document {
+          box-shadow: 0 4mm 20mm rgba(0, 0, 0, 0.15);
+          border: 0.2mm solid #d1d5db;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="invoice-document">
+      <!-- ============================================================
+         HEADER SECTION
+         ============================================================ -->
+      <header class="invoice-header">
+        <div class="company-info">
+          <div class="company-name">{{storeName}}</div>
+          <div class="company-details">
+            <p>📍 {{storeAddress}}</p>
+            <p>📞 {{storePhone}}</p>
+          </div>
+        </div>
+        <div class="invoice-badge">
+          <div class="document-type-label">Document</div>
+          <div class="invoice-title">FACTURE</div>
+          <div class="invoice-number">{{invoiceNumber}}</div>
+        </div>
+      </header>
+
+      <!-- ============================================================
+         INFO GRID - Customer & Invoice Details
+         ============================================================ -->
+      <section class="info-grid">
+        <div class="info-section">
+          <div class="section-title">Informations Client</div>
+          <p><strong>Nom:</strong> {{customerName}}</p>
+          <p><strong>Téléphone:</strong> {{customerPhone}}</p>
+        </div>
+
+        <div class="info-section">
+          <div class="section-title">Détails Facture</div>
+          <p><strong>Date:</strong> {{invoiceDate}}</p>
+          <p><strong>Caissier:</strong> {{cashierName}}</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         PRODUCTS TABLE
+         ============================================================ -->
+      <section class="products-section">
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th>Article</th>
+              <th class="text-center">Qté</th>
+              <th class="text-right">Prix unit.</th>
+              <th class="text-right">Total</th>
+              <th class="text-center">Garantie</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{itemsRows}}
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ============================================================
+         TOTALS SECTION
+         ============================================================ -->
+      <section class="totals-section">
+        <div class="totals-box">
+          <div class="total-row">
+            <span class="total-label">Sous-total:</span>
+            <span class="total-value currency">{{subtotal}}</span>
+          </div>
+          <div class="total-row grand-total">
+            <span class="total-label">TOTAL:</span>
+            <span class="total-value currency">{{totalAmount}}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         WARRANTY SECTION (if applicable)
+         ============================================================ -->
+      {{warrantySection}}
+
+      <!-- ============================================================
+         SIGNATURE ZONE
+         ============================================================ -->
+      <section class="signature-zone">
+        <div class="signature-box">
+          <div class="signature-label">Cachet & Signature Vendeur</div>
+          <div class="signature-line">
+            <span class="signature-placeholder">Tampon du magasin</span>
+          </div>
+          <div class="signature-date">Date: {{invoiceDate}}</div>
+        </div>
+        <div class="signature-box">
+          <div class="signature-label">Signature Client</div>
+          <div class="signature-line">
+            <span class="signature-placeholder">Lu et approuvé</span>
+          </div>
+          <div class="signature-date">Bon pour accord</div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         FOOTER
+         ============================================================ -->
+      <footer class="invoice-footer">
+        <div class="footer-main">Merci pour votre confiance</div>
+        <div class="footer-sub">Facture générée le {{generatedDate}}</div>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,251 @@
+/**
+ * Print Page Styles
+ * Optimized for printing invoices
+ */
+
+.print-page {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #1a1a1a;
+  background: #ffffff;
+  padding: 40px;
+  margin: 0;
+}
+
+.print-page * {
+  box-sizing: border-box;
+}
+
+.invoice-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #ffffff;
+}
+
+.invoice-header {
+  border-bottom: 3px solid #2563eb;
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+}
+
+.invoice-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #2563eb;
+  margin: 0 0 10px 0;
+}
+
+.invoice-number {
+  font-size: 16px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.store-info {
+  margin-bottom: 30px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.store-info p {
+  font-size: 11px;
+  color: #4b5563;
+  margin: 0 0 4px 0;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.info-section {
+  background: #f9fafb;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #2563eb;
+}
+
+.info-section .section-title {
+  font-size: 12px;
+  margin-bottom: 10px;
+  color: #2563eb;
+}
+
+.info-section p {
+  font-size: 11px;
+  color: #374151;
+  margin: 0 0 6px 0;
+}
+
+.info-section strong {
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.items-table thead {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.items-table th {
+  padding: 12px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.items-table th:first-child {
+  border-top-left-radius: 6px;
+}
+
+.items-table th:last-child {
+  border-top-right-radius: 6px;
+  text-align: right;
+}
+
+.items-table th.text-center {
+  text-align: center;
+}
+
+.items-table tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.items-table td {
+  padding: 12px;
+  font-size: 11px;
+  color: #374151;
+}
+
+.items-table td:last-child {
+  text-align: right;
+}
+
+.items-table td.text-center {
+  text-align: center;
+}
+
+.product-name {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.warranty-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 9px;
+  font-weight: 600;
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.warranty-badge.no-warranty {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.totals-section {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 30px;
+}
+
+.totals-box {
+  width: 300px;
+  background: #f9fafb;
+  padding: 20px;
+  border-radius: 8px;
+  border: 2px solid #e5e7eb;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.total-row:last-child {
+  border-bottom: none;
+}
+
+.total-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.total-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1a1a;
+  font-family: "Courier New", monospace;
+}
+
+.total-row.grand-total {
+  margin-top: 10px;
+  padding-top: 15px;
+  border-top: 2px solid #2563eb;
+}
+
+.total-row.grand-total .total-label {
+  font-size: 16px;
+  color: #2563eb;
+}
+
+.total-row.grand-total .total-value {
+  font-size: 18px;
+  color: #2563eb;
+}
+
+.invoice-footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px solid #e5e7eb;
+  text-align: center;
+  font-size: 10px;
+  color: #9ca3af;
+}
+
+/* Print-specific styles */
+@media print {
+  .print-page {
+    padding: 20px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .invoice-container {
+    max-width: 100%;
+  }
+
+  .items-table tbody tr {
+    break-inside: avoid;
+  }
+
+  .totals-section {
+    break-inside: avoid;
+  }
+}
