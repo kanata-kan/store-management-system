@@ -1,9 +1,9 @@
 /**
  * Environment Banner Component
- * 
+ *
  * Displays a clear visual indicator of the current environment
  * (development, production simulation, or production)
- * 
+ *
  * This component is always visible to prevent confusion about
  * which environment the user is working in.
  */
@@ -32,7 +32,7 @@ const BannerContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  
+
   /* Development (npm run dev) */
   ${(props) =>
     props.$env === "development" &&
@@ -41,7 +41,7 @@ const BannerContainer = styled.div`
     color: white;
     border-bottom: 2px solid #047857;
   `}
-  
+
   /* Production Simulation (npm start) */
   ${(props) =>
     props.$env === "production-simulation" &&
@@ -62,7 +62,8 @@ const BannerContainer = styled.div`
   `}
   
   @keyframes pulse {
-    0%, 100% {
+    0%,
+    100% {
       opacity: 1;
     }
     50% {
@@ -105,11 +106,11 @@ function getEnvironmentInfo() {
   // In browser, we can't directly access process.env.NODE_ENV
   // So we'll use a client-side API call or pass it via props
   // For now, we'll detect based on hostname and other indicators
-  
+
   const hostname = window.location.hostname;
-  const isLocalhost = hostname === "localhost" || hostname === "127.0.0.1";
+  const isLocalhost = hostname === "127.0.0.1";
   const isVercel = hostname.includes("vercel.app");
-  
+
   // We'll get the actual environment from an API endpoint
   // For now, return placeholder
   return {
@@ -199,4 +200,3 @@ export default function EnvironmentBanner() {
     </BannerContainer>
   );
 }
-

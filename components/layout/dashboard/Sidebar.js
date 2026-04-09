@@ -35,7 +35,7 @@ async function fetchWithCookies(url) {
     if (host) {
       baseUrl = `${protocol}://${host}`;
     } else {
-      baseUrl = "http://localhost:3000";
+      baseUrl = "http://127.0.0.1:3000";
     }
   }
 
@@ -65,9 +65,7 @@ export default async function Sidebar({ user }) {
   const lowStockData = await fetchWithCookies(
     "/api/products?stockLevel=lowStock&limit=1"
   );
-  const alertsCount =
-    lowStockData?.meta?.pagination?.total || 0;
+  const alertsCount = lowStockData?.meta?.pagination?.total || 0;
 
   return <SidebarClient user={user} alertsCount={alertsCount} />;
 }
-

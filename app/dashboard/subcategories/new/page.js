@@ -40,7 +40,7 @@ async function fetchWithCookies(url) {
     if (host) {
       baseUrl = `${protocol}://${host}`;
     } else {
-      baseUrl = "http://localhost:3002";
+      baseUrl = "http://127.0.0.1:3002";
     }
   }
 
